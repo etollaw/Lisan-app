@@ -16,6 +16,9 @@ declare global {
 
       // clerk admin user id(s) (separated by comma(,) and space( )). Ex: "user_123, user_456, user_789"
       CLERK_ADMIN_IDS: string;
+
+      // lisan dev mode — set to "1" to bypass Clerk auth with a fixed dev user
+      LISAN_DEV_MODE?: string;
     }
   }
 }

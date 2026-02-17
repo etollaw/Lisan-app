@@ -1,6 +1,6 @@
 "use server";
 
-import { auth, currentUser } from "@clerk/nextjs/server";
+import { getUserId, getCurrentUser } from "@/lib/auth/server";
 
 import { getUserSubscription } from "@/db/queries";
 import { stripe } from "@/lib/stripe";
@@ -9,8 +9,8 @@ import { absoluteUrl } from "@/lib/utils";
 const returnUrl = absoluteUrl("/shop");
 
 export const createStripeUrl = async () => {
-  const { userId } = await auth();
-  const user = await currentUser();
+  const userId = await getUserId();
+  const user = await getCurrentUser();
 
   if (!userId || !user) throw new Error("Unauthorized.");
 

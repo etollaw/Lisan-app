@@ -1,0 +1,12 @@
+[
+  { "glyph": "ሀ", "roman": "ha", "audioSrc": "/audio/letters/ሀ_ha.mp3" },
+  { "glyph": "ለ", "roman": "le", "audioSrc": "/audio/letters/ለ_le.mp3" },
+  { "glyph": "ሐ", "roman": "hha", "audioSrc": "/audio/letters/ሐ_hha.mp3" },
+  { "glyph": "መ", "roman": "me", "audioSrc": "/audio/letters/መ_me.mp3" },
+  { "glyph": "ረ", "roman": "re", "audioSrc": "/audio/letters/ረ_re.mp3" },
+  { "glyph": "ሰ", "roman": "se", "audioSrc": "/audio/letters/ሰ_se.mp3" },
+  { "glyph": "ቀ", "roman": "qe", "audioSrc": "/audio/letters/ቀ_qe.mp3" },
+  { "glyph": "በ", "roman": "be", "audioSrc": "/audio/letters/በ_be.mp3" },
+  { "glyph": "ነ", "roman": "ne", "audioSrc": "/audio/letters/ነ_ne.mp3" },
+  { "glyph": "አ", "roman": "a", "audioSrc": "/audio/letters/አ_a.mp3" }
+]

@@ -84,6 +84,33 @@ export const Quiz = ({
   const challenge = challenges[activeIndex];
   const options = challenge?.challengeOptions ?? [];
 
+  // For SELECT challenges ("Which letter is this?"), auto-play the correct letter's audio
+  const correctOption = options.find((option) => option.correct);
+  const [promptAudio, , promptControls] = useAudio({
+    src: correctOption?.audioSrc || "",
+  });
+
+  // Auto-play prompt audio when a new challenge loads (SELECT only)
+  useMount(() => {
+    if (challenge?.type === "SELECT" && correctOption?.audioSrc) {
+      // Small delay so the audio element is ready
+      setTimeout(() => void promptControls.play(), 300);
+    }
+  });
+
+  // Re-play prompt when activeIndex changes
+  const [prevIndex, setPrevIndex] = useState(-1);
+  if (activeIndex !== prevIndex) {
+    setPrevIndex(activeIndex);
+    if (challenge?.type === "SELECT" && correctOption?.audioSrc) {
+      setTimeout(() => void promptControls.play(), 300);
+    }
+  }
+
+  const onReplayPrompt = () => {
+    void promptControls.play();
+  };
+
   const onNext = () => {
     setActiveIndex((current) => current + 1);
   };
@@ -212,6 +239,7 @@ export const Quiz = ({
     <>
       {incorrectAudio}
       {correctAudio}
+      {promptAudio}
       <Header
         hearts={hearts}
         percentage={percentage}
@@ -221,9 +249,23 @@ export const Quiz = ({
       <div className="flex-1">
         <div className="flex h-full items-center justify-center">
           <div className="flex w-full flex-col gap-y-12 px-6 lg:min-h-[350px] lg:w-[600px] lg:px-0">
-            <h1 className="text-center text-lg font-bold text-neutral-700 lg:text-start lg:text-3xl">
-              {title}
-            </h1>
+            <div className="flex items-center justify-center gap-x-4 lg:justify-start">
+              {challenge.type === "SELECT" && (
+                <button
+                  onClick={onReplayPrompt}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-sky-400 bg-sky-100 text-sky-500 transition hover:bg-sky-200 active:border-b-2 lg:h-16 lg:w-16"
+                  title="Replay audio"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 lg:h-8 lg:w-8">
+                    <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 0 0 1.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06ZM18.584 5.106a.75.75 0 0 1 1.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 0 1-1.06-1.06 8.25 8.25 0 0 0 0-11.668.75.75 0 0 1 0-1.06Z" />
+                    <path d="M15.932 7.757a.75.75 0 0 1 1.061 0 6 6 0 0 1 0 8.486.75.75 0 0 1-1.06-1.061 4.5 4.5 0 0 0 0-6.364.75.75 0 0 1 0-1.06Z" />
+                  </svg>
+                </button>
+              )}
+              <h1 className="text-center text-lg font-bold text-neutral-700 lg:text-start lg:text-3xl">
+                {title}
+              </h1>
+            </div>
 
             <div>
               {challenge.type === "ASSIST" && (

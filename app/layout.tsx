@@ -18,11 +18,29 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = siteConfig;
 
+const isDevMode = process.env.LISAN_DEV_MODE === "1";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const inner = (
+    <html lang="en">
+      <body className={font.className}>
+        <Toaster theme="light" richColors closeButton />
+        <ExitModal />
+        <HeartsModal />
+        <PracticeModal />
+        {children}
+      </body>
+    </html>
+  );
+
+  if (isDevMode) {
+    return inner;
+  }
+
   return (
     <ClerkProvider
       appearance={{
@@ -35,15 +53,7 @@ export default function RootLayout({
       }}
       afterSignOutUrl="/"
     >
-      <html lang="en">
-        <body className={font.className}>
-          <Toaster theme="light" richColors closeButton />
-          <ExitModal />
-          <HeartsModal />
-          <PracticeModal />
-          {children}
-        </body>
-      </html>
+      {inner}
     </ClerkProvider>
   );
 }

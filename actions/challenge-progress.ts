@@ -1,6 +1,6 @@
 "use server";
 
-import { auth } from "@clerk/nextjs/server";
+import { requireUserId } from "@/lib/auth/server";
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
@@ -10,9 +10,7 @@ import { getUserProgress, getUserSubscription } from "@/db/queries";
 import { challengeProgress, challenges, userProgress } from "@/db/schema";
 
 export const upsertChallengeProgress = async (challengeId: number) => {
-  const { userId } = await auth();
-
-  if (!userId) throw new Error("Unauthorized.");
+  const userId = await requireUserId();
 
   const currentUserProgress = await getUserProgress();
   const userSubscription = await getUserSubscription();

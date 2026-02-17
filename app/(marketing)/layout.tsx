@@ -1,9 +1,15 @@
 import type { PropsWithChildren } from "react";
 
 import { Footer } from "./footer";
-import { Header } from "./header";
 
-const MarketingLayout = ({ children }: PropsWithChildren) => {
+const isDevMode = process.env.LISAN_DEV_MODE === "1";
+
+const MarketingLayout = async ({ children }: PropsWithChildren) => {
+  // Dynamically import Header only when not in dev mode (it uses Clerk hooks)
+  const Header = isDevMode
+    ? () => null
+    : (await import("./header")).Header;
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header />

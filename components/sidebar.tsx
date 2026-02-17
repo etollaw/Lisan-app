@@ -1,11 +1,25 @@
-import { ClerkLoading, ClerkLoaded, UserButton } from "@clerk/nextjs";
-import { Loader } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
 import { SidebarItem } from "./sidebar-item";
+
+const isDevMode = process.env.LISAN_DEV_MODE === "1";
+
+async function UserSection() {
+  if (isDevMode) {
+    return (
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="h-8 w-8 rounded-full bg-green-200 flex items-center justify-center text-green-700 font-bold">D</div>
+        <span>Dev User</span>
+      </div>
+    );
+  }
+
+  const { ClerkUserSection } = await import("./clerk-user-section");
+  return <ClerkUserSection />;
+}
 
 type SidebarProps = {
   className?: string;
@@ -41,18 +55,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
       </div>
 
       <div className="p-4">
-        <ClerkLoading>
-          <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
-        </ClerkLoading>
-
-        <ClerkLoaded>
-          <UserButton
-            afterSignOutUrl="/"
-            appearance={{
-              elements: { userButtonPopoverCard: { pointerEvents: "initial" } },
-            }}
-          />
-        </ClerkLoaded>
+        <UserSection />
       </div>
     </div>
   );

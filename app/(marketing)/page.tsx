@@ -9,10 +9,16 @@ import {
 import { Loader } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 
 export default function MarketingPage() {
+  // In dev mode, skip the marketing landing and go straight to learning
+  if (process.env.LISAN_DEV_MODE === "1") {
+    redirect("/learn");
+  }
+
   return (
     <div className="mx-auto flex w-full max-w-[988px] flex-1 flex-col items-center justify-center gap-2 p-4 lg:flex-row">
       <div className="relative mb-8 h-[240px] w-[240px] lg:mb-0 lg:h-[424px] lg:w-[424px]">

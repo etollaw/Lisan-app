@@ -28,6 +28,7 @@ module.exports = {
   overrides: [
     {
       files: ["*.ts", "*.tsx"],
+      excludedFiles: ["*.test.ts", "*.test.tsx"],
       parserOptions: {
         project: ["./tsconfig.json"],
         tsconfigRootDir: __dirname,
@@ -42,6 +43,15 @@ module.exports = {
         "next/core-web-vitals",
         "prettier",
       ],
+    },
+    {
+      files: ["*.test.ts", "*.test.tsx"],
+      rules: {
+        "import/order": "off",
+        "no-unused-vars": "off",
+        "@typescript-eslint/no-unused-vars": "off",
+        "@typescript-eslint/require-await": "off",
+      },
     },
   ],
 };

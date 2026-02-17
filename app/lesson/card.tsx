@@ -65,6 +65,22 @@ export const Card = ({
         </div>
       )}
 
+      {/* Large glyph display for SELECT (Fidel letter) challenges */}
+      {type === "SELECT" && !imageSrc && (
+        <div className="mb-2 flex items-center justify-center">
+          <span
+            className={cn(
+              "text-4xl font-bold text-neutral-700 lg:text-5xl",
+              selected && "text-sky-500",
+              selected && status === "correct" && "text-green-500",
+              selected && status === "wrong" && "text-rose-500"
+            )}
+          >
+            {text}
+          </span>
+        </div>
+      )}
+
       <div
         className={cn(
           "flex items-center justify-between",
@@ -77,7 +93,8 @@ export const Card = ({
             "text-sm text-neutral-600 lg:text-base",
             selected && "text-sky-500",
             selected && status === "correct" && "text-green-500",
-            selected && status === "wrong" && "text-rose-500"
+            selected && status === "wrong" && "text-rose-500",
+            type === "SELECT" && !imageSrc && "sr-only"
           )}
         >
           {text}
